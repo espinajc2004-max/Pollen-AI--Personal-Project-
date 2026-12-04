@@ -1,0 +1,183 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "90d15cd0-b2bf-40bd-ade8-3cee6b8982b5",
+  "prevIds": [
+    "004790e0-821c-44a2-9a5b-06a71276f6c7"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "flashcard_decks",
+        "last_score"
+      ],
+      "writes": [
+        "s|col|public.flashcard_decks.last_score",
+        "n|col|public.flashcard_decks.last_score",
+        "e|col|public.flashcard_decks.last_score"
+      ],
+      "reads": [
+        "n|tbl|public.flashcard_decks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "flashcard_decks",
+        "attempts"
+      ],
+      "writes": [
+        "s|col|public.flashcard_decks.attempts",
+        "n|col|public.flashcard_decks.attempts",
+        "e|col|public.flashcard_decks.attempts"
+      ],
+      "reads": [
+        "n|tbl|public.flashcard_decks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "flashcard_decks",
+        "last_taken_at"
+      ],
+      "writes": [
+        "s|col|public.flashcard_decks.last_taken_at",
+        "n|col|public.flashcard_decks.last_taken_at",
+        "e|col|public.flashcard_decks.last_taken_at"
+      ],
+      "reads": [
+        "n|tbl|public.flashcard_decks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "flashcard_decks",
+        "last_marks"
+      ],
+      "writes": [
+        "s|col|public.flashcard_decks.last_marks",
+        "n|col|public.flashcard_decks.last_marks",
+        "e|col|public.flashcard_decks.last_marks"
+      ],
+      "reads": [
+        "n|tbl|public.flashcard_decks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "flashcard_decks",
+        "last_duration_seconds"
+      ],
+      "writes": [
+        "s|col|public.flashcard_decks.last_duration_seconds",
+        "n|col|public.flashcard_decks.last_duration_seconds",
+        "e|col|public.flashcard_decks.last_duration_seconds"
+      ],
+      "reads": [
+        "n|tbl|public.flashcard_decks",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "flashcard_decks",
+        "name": "last_score",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "flashcard_decks",
+        "name": "attempts",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "flashcard_decks",
+        "name": "last_taken_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "flashcard_decks",
+        "name": "last_marks",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "flashcard_decks",
+        "name": "last_duration_seconds",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

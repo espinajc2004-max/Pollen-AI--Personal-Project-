@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "3bb5393b-537e-460b-9486-e3308f08f5ef",
+  "prevIds": [
+    "334e97e9-ce4a-42e1-bce9-32d0f6d57ae6"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "practices",
+        "last_answers"
+      ],
+      "writes": [
+        "s|col|public.practices.last_answers",
+        "n|col|public.practices.last_answers",
+        "e|col|public.practices.last_answers"
+      ],
+      "reads": [
+        "n|tbl|public.practices",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "practices",
+        "name": "last_answers",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

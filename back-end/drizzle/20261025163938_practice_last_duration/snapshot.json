@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "21748451-7758-4799-a440-3b86a1979a19",
+  "prevIds": [
+    "3bb5393b-537e-460b-9486-e3308f08f5ef"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "practices",
+        "last_duration_seconds"
+      ],
+      "writes": [
+        "s|col|public.practices.last_duration_seconds",
+        "n|col|public.practices.last_duration_seconds",
+        "e|col|public.practices.last_duration_seconds"
+      ],
+      "reads": [
+        "n|tbl|public.practices",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "practices",
+        "name": "last_duration_seconds",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

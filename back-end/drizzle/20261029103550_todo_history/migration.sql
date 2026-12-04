@@ -1,0 +1,1 @@
+ALTER TABLE "schedule_todos" ADD COLUMN "history" jsonb DEFAULT '[]' NOT NULL;

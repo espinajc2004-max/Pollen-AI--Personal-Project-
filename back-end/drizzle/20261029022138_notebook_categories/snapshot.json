@@ -1,0 +1,290 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "31bf5f2b-13b6-4758-8fb1-7248847d7067",
+  "prevIds": [
+    "d5938956-13bc-4695-b5e0-1c1a0aeef624"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "notebook_categories"
+      ],
+      "writes": [
+        "s|tbl|public.notebook_categories",
+        "n|tbl|public.notebook_categories",
+        "e|tbl|public.notebook_categories",
+        "n|rel|public.notebook_categories",
+        "n|type|public.notebook_categories",
+        "n|rel|public.notebook_categories_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notebooks",
+        "category_id"
+      ],
+      "writes": [
+        "s|col|public.notebooks.category_id",
+        "n|col|public.notebooks.category_id",
+        "e|col|public.notebooks.category_id"
+      ],
+      "reads": [
+        "n|tbl|public.notebooks",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "notebook_categories",
+        "notebook_categories_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.notebook_categories_user_idx",
+        "n|idx|public.notebook_categories_user_idx",
+        "e|idx|public.notebook_categories_user_idx",
+        "n|rel|public.notebook_categories_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.notebook_categories",
+        "n|sch|public",
+        "n|col|public.notebook_categories.user_id",
+        "n|col|public.notebook_categories.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notebook_categories"
+      ],
+      "writes": [
+        "s|fk|public.notebook_categories.notebook_categories_user_id_users_id_fkey",
+        "n|fk|public.notebook_categories.notebook_categories_user_id_users_id_fkey",
+        "e|fk|public.notebook_categories.notebook_categories_user_id_users_id_fkey",
+        "n|con|public.notebook_categories.notebook_categories_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notebook_categories",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.notebook_categories.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "notebooks"
+      ],
+      "writes": [
+        "s|fk|public.notebooks.notebooks_category_id_notebook_categories_id_fkey",
+        "n|fk|public.notebooks.notebooks_category_id_notebook_categories_id_fkey",
+        "e|fk|public.notebooks.notebooks_category_id_notebook_categories_id_fkey",
+        "n|con|public.notebooks.notebooks_category_id_notebook_categories_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.notebooks",
+        "n|sch|public",
+        "n|tbl|public.notebook_categories",
+        "n|sch|public",
+        "n|col|public.notebooks.category_id",
+        "n|col|public.notebook_categories.id",
+        "e|uniqueness|public.notebook_categories.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "notebook_categories",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "name",
+        "type": "varchar(40)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebooks",
+        "name": "category_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "notebook_categories_user_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "concurrently": false,
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "notebook_categories_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebooks",
+        "name": "notebooks_category_id_notebook_categories_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "category_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "notebook_categories",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notebook_categories",
+        "name": "notebook_categories_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}

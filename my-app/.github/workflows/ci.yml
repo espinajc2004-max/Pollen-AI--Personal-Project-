@@ -1,0 +1,110 @@
+# CI/CD for edu-platform (Next.js 16).
+#   check  — every push and pull request: Biome (lint + format + imports) and `next build`
+#            (`next build` also type-checks, with the route types Next generates).
+#   deploy — push to main only, after `check` passes: production deploy to Vercel.
+#            Skips itself (green, with a note) until the Vercel secrets below are set.
+#
+# Secrets (GitHub → repo Settings → Secrets and variables → Actions). set the values:
+#   VERCEL_TOKEN       vercel.com → Account Settings → Tokens
+#   VERCEL_ORG_ID      `.vercel/project.json` after `npx vercel link` in my-app ("orgId")
+#   VERCEL_PROJECT_ID  same file ("projectId")
+#
+# If the repo is instead connected to Vercel's Git integration (auto-deploys on push),
+# delete the `deploy` job, or every push deploys twice.
+
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch/PR cancels the older run
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # Next's own build cache (see node_modules/next/dist/docs/01-app/02-guides/ci-build-caching.md)
+      - name: Cache Next.js build
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**/*.ts', 'src/**/*.tsx', 'src/**/*.css') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint and format check (Biome)
+        run: npx biome ci .
+
+      - name: Type-check and build
+        run: npm run build
+
+  deploy:
+    name: Deploy to Vercel (production)
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    # A deploy that started is never cancelled halfway by a newer push
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Check Vercel secrets
+        id: ready
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "Vercel secrets are not set yet, so nothing was deployed. See the top of ci.yml." >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install Vercel CLI
+        if: steps.ready.outputs.ok == 'true'
+        run: npm install --global vercel@63.1.0
+
+      - name: Pull Vercel settings and env vars
+        if: steps.ready.outputs.ok == 'true'
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build
+        if: steps.ready.outputs.ok == 'true'
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        if: steps.ready.outputs.ok == 'true'
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

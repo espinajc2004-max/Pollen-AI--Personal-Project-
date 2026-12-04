@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "c03cd0a0-11ed-4ac7-bcf1-2d5cf77ef939",
+  "prevIds": [
+    "f64d24d8-7cbc-4a6a-8573-932d8d082a0a"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "schedule_todos",
+        "categories"
+      ],
+      "writes": [
+        "s|col|public.schedule_todos.categories",
+        "n|col|public.schedule_todos.categories",
+        "e|col|public.schedule_todos.categories"
+      ],
+      "reads": [
+        "n|tbl|public.schedule_todos",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "schedule_todos",
+        "name": "categories",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'[]'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

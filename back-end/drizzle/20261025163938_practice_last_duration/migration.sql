@@ -1,0 +1,1 @@
+ALTER TABLE "practices" ADD COLUMN "last_duration_seconds" integer;

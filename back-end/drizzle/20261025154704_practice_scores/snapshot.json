@@ -1,0 +1,115 @@
+{
+  "type": "diff",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "334e97e9-ce4a-42e1-bce9-32d0f6d57ae6",
+  "prevIds": [
+    "8dae7691-1db0-4a3b-99c6-57bc730a0316"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "practices",
+        "last_score"
+      ],
+      "writes": [
+        "s|col|public.practices.last_score",
+        "n|col|public.practices.last_score",
+        "e|col|public.practices.last_score"
+      ],
+      "reads": [
+        "n|tbl|public.practices",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "practices",
+        "attempts"
+      ],
+      "writes": [
+        "s|col|public.practices.attempts",
+        "n|col|public.practices.attempts",
+        "e|col|public.practices.attempts"
+      ],
+      "reads": [
+        "n|tbl|public.practices",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "practices",
+        "last_taken_at"
+      ],
+      "writes": [
+        "s|col|public.practices.last_taken_at",
+        "n|col|public.practices.last_taken_at",
+        "e|col|public.practices.last_taken_at"
+      ],
+      "reads": [
+        "n|tbl|public.practices",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "practices",
+        "name": "last_score",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "practices",
+        "name": "attempts",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "practices",
+        "name": "last_taken_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

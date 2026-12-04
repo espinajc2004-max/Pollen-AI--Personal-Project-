@@ -1,0 +1,92 @@
+# CI for the back end (NestJS 12). No deploy step yet.
+#   check  — every push and pull request: oxlint, Prettier check, type-check (src + tests),
+#            unit tests, e2e tests, then `nest build`.
+#   docker — after `check` passes: builds the image from the Dockerfile (NestJS docs: Deployment →
+#            Dockerizing) and starts it, so a broken image or a server that won't boot fails CI.
+#            Nothing is pushed anywhere.
+#
+# No secrets needed. When a host is chosen, add a `deploy` job here (push to main, needs: docker).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch/PR cancels the older run
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # .npmrc sets legacy-peer-deps, so npm ci resolves the same tree as local installs
+      - name: Install
+        run: npm ci
+
+      - name: Lint (oxlint)
+        run: npm run lint
+
+      - name: Format check (Prettier)
+        run: npx prettier --check "src/**/*.ts" "test/**/*.ts"
+
+      # nest build only type-checks src (tsconfig.build.json); this covers the tests too
+      - name: Type-check
+        run: npx tsc --noEmit -p tsconfig.json
+
+      - name: Unit tests
+        run: npm test
+
+      - name: E2E tests
+        run: npm run test:e2e
+
+      - name: Build
+        run: npm run build
+
+  docker:
+    name: Docker image
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t edu-platform-back-end:ci .
+
+      # Test-only values: the health check needs no database (pg connects lazily). NODE_ENV=test
+      # because with "production" @nestjs/authentication refuses in-memory session stores, which is
+      # all there is until the database store is added; then switch this back to production.
+      - name: Start it and wait for the health check
+        run: |
+          docker run -d --name api -p 3001:3001 \
+            -e NODE_ENV=test \
+            -e DATABASE_URL=postgres://ci:ci@localhost:5432/never_used \
+            -e JWT_SECRET=ci-only-jwt-secret-of-at-least-32-bytes \
+            edu-platform-back-end:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3001/api/health; then
+              echo
+              echo "Healthy after ${i}s"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "The container did not answer GET /api/health within 30s. Its logs:"
+          docker logs api
+          exit 1
