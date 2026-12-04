@@ -10,6 +10,7 @@ export default defineConfig({
     hookTimeout: 60_000,
     testTimeout: 30_000,
     env: {
+      NODE_ENV: 'test',
       DATABASE_URL: 'postgres://test:test@localhost:5432/never_used',
       JWT_SECRET: 'test-only-jwt-secret-of-at-least-32-bytes',
       AI_SERVICE_KEY: 'test-only-ai-service-key-of-32-chars',

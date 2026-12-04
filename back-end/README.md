@@ -221,6 +221,6 @@ Checked at startup by `src/config/env.validation.ts`; a bad value stops the serv
 | `MAIL_FROM` | `Pollen <no-reply@localhost>` | Sender of those emails |
 | `JWT_SECRET` | **required** | Signs JWT access tokens (HS256), ≥ 32 characters (`openssl rand -base64 32`). Secret; each environment its own |
 
-Tests set their own `DATABASE_URL` / `JWT_SECRET` (`vitest.config.e2e.ts`), so they never use `.env`'s.
+The e2e tests set `NODE_ENV=test` and their own `DATABASE_URL`, `JWT_SECRET` and `AI_SERVICE_KEY` (`vitest.config.e2e.ts`). With `NODE_ENV=test` the app ignores `.env` and the mailer never sends email, it only logs.
 
 Database commands (drizzle-kit, reads `.env` itself): `npm run db:generate` (migration SQL from schema changes), `npm run db:migrate` (apply to `DATABASE_URL`), `npm run db:studio` (browse the data at https://local.drizzle.studio; the command must keep running).

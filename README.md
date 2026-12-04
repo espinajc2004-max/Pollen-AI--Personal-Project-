@@ -210,7 +210,8 @@ cp .env.example .env.local
 npm run dev                                       # open http://localhost:3000
 ```
 
-Tests and checks:
+Tests and checks. The API's end-to-end tests run on an in-process database, never read
+`back-end/.env` and never send email (the mailer only logs when `NODE_ENV=test`):
 
 ```bash
 cd ai-service && pip install pytest && python -m pytest

@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createTransport, type Transporter } from 'nodemailer';
-import type { EnvironmentVariables } from '../../../config/env.validation.js';
+import { Environment, type EnvironmentVariables } from '../../../config/env.validation.js';
 
 export interface LinkEmail {
   to: string;
@@ -22,12 +22,16 @@ export class MailerService {
     const url =
       config.get('SMTP_URL', { infer: true }) ??
       (resendKey && `smtps://resend:${encodeURIComponent(resendKey)}@smtp.resend.com:465`);
-    this.transport = url ? createTransport(url, { from: config.get('MAIL_FROM', { infer: true }) }) : undefined;
+    const testing = config.get('NODE_ENV', { infer: true }) === Environment.Test;
+    this.transport =
+      url && !testing ? createTransport(url, { from: config.get('MAIL_FROM', { infer: true }) }) : undefined;
   }
 
   async sendLink({ to, subject, intro, button, outro, url }: LinkEmail): Promise<void> {
     if (!this.transport) {
-      this.logger.warn(`SMTP_URL not set, so "${subject}" for ${to} was not mailed. Link: ${url}`);
+      this.logger.warn(
+        `No mail transport (SMTP_URL unset, or NODE_ENV=test), so "${subject}" for ${to} was not mailed. Link: ${url}`,
+      );
       return;
     }
     await this.transport.sendMail({

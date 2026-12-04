@@ -150,13 +150,14 @@ Other API-wide controls (`back-end/src/setup.ts`):
 
 | # | Finding | Risk | Fix |
 |---|---|---|---|
-| 1 | The website sent no security headers: no Content-Security-Policy, and any site could frame it | Medium | Added CSP, `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies, and HSTS in production (`my-app/next.config.ts`). The production build passes; the headers were not yet checked in a running browser |
-| 2 | Rate limits count per IP, and the API does not trust a proxy's `X-Forwarded-For`. Behind a load balancer every student would share one IP and one limit | Medium (at deploy) | Not fixed: depends on the host. See "Before other people use it" |
-| 3 | Sessions, refresh tokens and email-link tokens live in the API's memory | Medium | Not fixed. A restart signs everyone out, and two API instances would not share them |
-| 4 | Sign-in is limited per email + IP, not per account across IPs | Low | Not fixed. Many IPs could still guess one account's password slowly |
-| 5 | AI calls are limited per IP, not per user | Low | Not fixed. One account on many IPs could spend more on the AI model |
-| 6 | The website's route check only sees whether the session cookie exists | Low | Kept on purpose: the API checks every data request. A stale cookie shows the page shell, then signs out on the first 401 |
-| 7 | No way for a student to delete their account and data | Low | Not fixed. The cascades are in place; the route and screen are missing |
+| 1 | **End-to-end tests sent real email.** `ConfigModule` loaded `back-end/.env` during the tests, so with `SMTP_URL` set, every test sign-up mailed a real "Confirm your email address" message from the owner's Gmail to `@example.com` test addresses, which bounced | High | Tests no longer read `.env` (`ignoreEnvFile` when `NODE_ENV=test`, `back-end/src/app.module.ts`); the mailer never builds a transport when `NODE_ENV=test` (`mailer.service.ts`); `vitest.config.e2e.ts` sets `NODE_ENV=test`. Checked by reading the code; the e2e tests were not rerun. The SMTP credentials were only ever in the git-ignored `.env` |
+| 2 | The website sent no security headers: no Content-Security-Policy, and any site could frame it | Medium | Added CSP, `X-Frame-Options: DENY`, `nosniff`, referrer and permissions policies, and HSTS in production (`my-app/next.config.ts`). The production build passes; the headers were not yet checked in a running browser |
+| 3 | Rate limits count per IP, and the API does not trust a proxy's `X-Forwarded-For`. Behind a load balancer every student would share one IP and one limit | Medium (at deploy) | Not fixed: depends on the host. See "Before other people use it" |
+| 4 | Sessions, refresh tokens and email-link tokens live in the API's memory | Medium | Not fixed. A restart signs everyone out, and two API instances would not share them |
+| 5 | Sign-in is limited per email + IP, not per account across IPs | Low | Not fixed. Many IPs could still guess one account's password slowly |
+| 6 | AI calls are limited per IP, not per user | Low | Not fixed. One account on many IPs could spend more on the AI model |
+| 7 | The website's route check only sees whether the session cookie exists | Low | Kept on purpose: the API checks every data request. A stale cookie shows the page shell, then signs out on the first 401 |
+| 8 | No way for a student to delete their account and data | Low | Not fixed. The cascades are in place; the route and screen are missing |
 
 Checked and fine:
 - **No secrets in git history** of the three projects: no `.env` file was ever committed; the only
@@ -170,6 +171,8 @@ Checked and fine:
 - **Uploads:** type from the file's content, size and count limits, and multipart field limits on
   every upload route.
 - **SQL:** parameterised through Drizzle, including the two raw statements.
+- **Mail in tests:** after fix 1, no test can reach a mail server: the tests use only the env values
+  set in `vitest.config.e2e.ts`, and the mailer only logs when `NODE_ENV=test`.
 
 ---
 

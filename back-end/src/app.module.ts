@@ -20,7 +20,7 @@ import { UsersModule } from './modules/users/users.module.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, validate }),
+    ConfigModule.forRoot({ isGlobal: true, validate, ignoreEnvFile: process.env.NODE_ENV === 'test' }),
     DatabaseModule,
     AppCacheModule,
     ThrottlerModule.forRoot([{ ttl: minutes(1), limit: 100 }]),
